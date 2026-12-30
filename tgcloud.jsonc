@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // Mini App: папка отдаётся как есть, отдельной сборки нет — забыть её пересобрать нельзя.
+  "static": {
+    "source": "miniapp",
+    "headers": [
+      { "path": "/*", "set": { "Referrer-Policy": "no-referrer" } }
+    ]
+  },
+  // Время расписаний — UTC. 21:30 UTC = 02:30 в Ташкенте.
+  "schedules": {
+    "sweep":   { "task": "sweep",   "cron": "* * * * *" },
+    "reports": { "task": "reports", "cron": "3 * * * *" },
+    "cleanup": { "task": "cleanup", "cron": "30 21 * * *" }
+  }
+}

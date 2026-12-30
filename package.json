@@ -1,0 +1,22 @@
+{
+  "name": "wardora-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wardora — универсальный Telegram-бот для управления группами и каналами на Telegram Serverless",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "test": "node --no-warnings --import ./tests/support/register.js --test tests/*.test.js",
+    "preview": "node --no-warnings --import ./tests/support/register.js tests/support/preview.js",
+    "check": "node scripts/check.js",
+    "deploy": "npm run check && npm test && tgcloud push",
+    "migrate": "tgcloud migrate",
+    "status": "tgcloud status",
+    "diagnostics": "tgcloud run tasks/diagnostics"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "^0.3.0"
+  }
+}
